@@ -20,11 +20,11 @@ class WallClock:
 class Timer:
     def __init__(self, interval):
         self._interval = interval
-        self._start = time.time()
+        self._start = time.monotonic()
 
     def wait_next_tick(self, abort_guard=None):
-        while time.time() - self._start < self._interval:
+        while time.monotonic() - self._start < self._interval:
             time.sleep(1)
             if abort_guard and abort_guard():
                 break
-        self._start = time.time()
+        self._start = time.monotonic()
