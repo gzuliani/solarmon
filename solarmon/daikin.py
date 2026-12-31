@@ -124,7 +124,7 @@ class UsbCanAdapter:
         self._init()
 
     def disconnect(self):
-        self._connection.connect()
+        self._connection.disconnect()
 
     def reconfigure(self):
         self._connection.reconnect()
